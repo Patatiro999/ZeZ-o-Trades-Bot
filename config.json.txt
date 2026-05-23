@@ -1,0 +1,13 @@
+{
+  "token": "MTUwNzgyNDM2NDU1NTQ2ODgyMQ.G80yzN.VxhYUXjaLcTjybobzNF63XEbCOVx6impVkskuM",
+  "canalTickets": "ID_DO_CANAL",
+  "banner": "./banner.png",
+  "cor": "#39ff14",
+  "nomeBot": "ZeZão Trades Atendimento",
+  "rodape": "Sistema de Tickets • Lobão 2026"
+}
+```json
+{
+  "token": "SEU_TOKEN",
+  "canalTickets": "ID_DO_CANAL"
+}

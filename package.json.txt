@@ -1,0 +1,25 @@
+{
+  "name": "zezao-trades-bot",
+  "version": "1.0.0",
+  "description": "Bot de suporte moderno da ZeZão Trades",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "discord",
+    "ticket",
+    "support",
+    "zezao"
+  ],
+  "author": "ZeZão Trades",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.21.0",
+    "dotenv": "^17.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

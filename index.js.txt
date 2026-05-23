@@ -1,0 +1,69 @@
+const {
+
+  const categoria = interaction.values[0];
+
+  const canal = await interaction.guild.channels.create({
+    name: `ticket-${interaction.user.username}`,
+    type: ChannelType.GuildText,
+    permissionOverwrites: [
+      {
+        id: interaction.guild.id,
+        deny: [PermissionsBitField.Flags.ViewChannel]
+      },
+      {
+        id: interaction.user.id,
+        allow: [
+          PermissionsBitField.Flags.ViewChannel,
+          PermissionsBitField.Flags.SendMessages,
+          PermissionsBitField.Flags.ReadMessageHistory
+        ]
+      }
+    ]
+  });
+
+  const embedTicket = new EmbedBuilder()
+    .setAuthor({
+      name: `${interaction.user.username} abriu um ticket`,
+      iconURL: interaction.user.displayAvatarURL({ dynamic: true })
+    })
+    .setThumbnail(interaction.user.displayAvatarURL({ dynamic: true }))
+    .setTitle('🎫 Ticket Aberto')
+    .addFields(
+      {
+        name: '👤 Usuário',
+        value: `${interaction.user.username}`,
+        inline: true
+      },
+      {
+        name: '🆔 ID do Usuário',
+        value: `${interaction.user.id}`,
+        inline: true
+      },
+      {
+        name: '📌 Categoria',
+        value: `${categoria}`,
+        inline: false
+      }
+    )
+    .setDescription(
+      'Bem vindo ao canal de suporte da ZeZão Trades, aguarde até que um Suporte de nossa equipe assuma o ticket!'
+    )
+    .setImage('attachment://banner.png')
+    .setFooter({
+      text: config.rodape
+    })
+    .setColor(config.cor);
+
+  canal.send({
+    content: `${interaction.user}`,
+    embeds: [embedTicket],
+    files: [config.banner]
+  });
+
+  interaction.reply({
+    content: `✅ Ticket criado em ${canal}`,
+    ephemeral: true
+  });
+});
+
+client.login(config.token);
